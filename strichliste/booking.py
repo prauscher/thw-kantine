@@ -57,8 +57,11 @@ def transfer(source: Account, target: Account, amount: int, comment: str, booked
 
 
 def can_revert(tx: Transaction) -> bool:
-    return (tx.reverted_at is None and tx.kind != Transaction.KIND_IMPORT
-            and tx.created_at >= timezone.now() - timezone.timedelta(minutes=app_settings.UNDO_MINUTES))
+    return (
+        tx.reverted_at is None and
+        tx.kind != Transaction.KIND_IMPORT and
+        tx.created_at >= timezone.now() - timezone.timedelta(minutes=app_settings.UNDO_MINUTES)
+    )
 
 
 def revert(tx: Transaction, reverted_by_name: str) -> None:
@@ -76,6 +79,4 @@ def revert(tx: Transaction, reverted_by_name: str) -> None:
 
 
 def format_cents(cents: int, signed: bool = False) -> str:
-    sign = "−" if cents < 0 else ("+" if signed and cents > 0 else "")
-    euros, rest = divmod(abs(cents), 100)
-    return f"{sign}{euros:,}".replace(",", ".") + f",{rest:02d} €"
+    return ("{:+d},{:02d} €" if signed else "{:d},{:02d} €").format(*divmod(cents, 100))
