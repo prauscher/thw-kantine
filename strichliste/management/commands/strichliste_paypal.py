@@ -11,6 +11,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from strichliste.models import Account, Transaction
+from strichliste import booking
 from login_hermine.utils import send_hermine_channel
 
 
@@ -94,19 +95,16 @@ def handle_deposit_message(body: str) -> tuple[ImapFolderEnum, str]:
 
     deposit_str = f"{deposit_str} (erkannt als {account})"
 
-    transaction_data = {
-        "account": account,
-        "kind": Transaction.KIND_DEPOSIT,
-        "amount": amount,
-        "label": f"PayPal-Einzahlung {tx_id}",
+    label = f"PayPal-Einzahlung {tx_id}"
+    booked_by = {
         "booked_by_name": "PayPal-Import",
     }
 
     with transaction.atomic():
-        if account.transactions.filter(**transaction_data).exists():
+        if account.transactions.filter(kind=Transaction.KIND_DEPOSIT, amount=amount, label=label).exists():
             return ImapFolderEnum.DONE, f'{deposit_str} war schon hinterlegt, ignoriere erneute Mail.'
 
-        Transaction.objects.create(**transaction_data)
+        booking.book(account, amount, Transaction.KIND_DEPOSIT, label, booked_by)
 
     return ImapFolderEnum.DONE, f'{deposit_str} wurde automatisch verbucht'
 
