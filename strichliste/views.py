@@ -11,6 +11,7 @@ import segno
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
@@ -230,8 +231,12 @@ class AssignUserView(FormView):
 @require_jwt_login
 @require_POST
 def create_user_unassigned(request):
-     models.Account.objects.create(username=request.jwt_user_id,
-                                   name=request.jwt_user_display)
+     with transaction.atomic():
+        if not is_unassigned(request):
+            return redirect("strichliste:start")
+        models.Account.objects.create(username=request.jwt_user_id,
+                                      name=request.jwt_user_display)
+
      messages.success(request, "Für dich wurde ein neues Konto eingerichtet.")
      return redirect("strichliste:start")
 
