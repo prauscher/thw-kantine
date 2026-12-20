@@ -13,6 +13,7 @@ elif [ ! -f /tmp/_background ] || [ $(( $(date +%s) - $(stat -c "%Y" /tmp/_backg
 	touch /tmp/_background
 
 	# avoid timeout, so only run housekeeping or these jobs
+	[ -n "${STRILI_IMAP_HOST}" ] && python3 /opt/app/manage.py strichliste_paypal
 	python3 /opt/app/manage.py send_hermine
 
 	rm /tmp/_background

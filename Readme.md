@@ -13,10 +13,15 @@ Ausgabe-Buttons, Tags und Konten werden im Django-Admin gepflegt.
 Einstellungen in den Django-Settings oder per Umgebungsvariable:
 - `STRILI_TABLET_PIN`: PIN in der Tablet-URL, ohne Wert gibt es keinen Tablet-Zugang
 - `STRILI_TRANSFERS`: Überweisungen zwischen Konten erlauben (Standard: aus)
-- `STRILI_PAYPAL_LINK`: Ziel des QR-Codes unter `/strichliste/paypal`, Gutschriften bucht ein separates Skript
+- `STRILI_PAYPAL_LINK`: Ziel des QR-Codes unter `/strichliste/paypal` (import über `strichliste_paypal`)
 - `STRILI_WARN_BELOW` (−4000), `STRILI_HARD_LIMIT` (−20000): Warnschwelle und Untergrenze in Cent
 - `STRILI_UNDO_MINUTES` (5), `STRILI_TABLET_IDLE_SECONDS` (30), `STRILI_STALE_DAYS` (100)
 - `STRILI_DEPOSIT_STEPS` (`10,50,100,200,500,1000`): Einzahlungs-Buttons in Cent
+
+Zusätzlich für den automatischen PayPal-Import:
+- `STRILI_IMAP_HOST`: Hostname des IMAP-SSL-Servers um PayPal-Mails abzurufen
+- `STRILI_IMAP_AUTH`: Zugangsdaten (`username:password`) für PayPal-Mails
+- `STRILI_HERMINE_CHANNEL`: Name des Hermine-Channels für Meldungen zu PayPal-Mails
 
 ## Übernahme der alten Strichliste
 Einmalig in die leere Datenbank:
