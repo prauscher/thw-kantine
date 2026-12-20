@@ -232,7 +232,7 @@ class AssignUserView(FormView):
 def create_user_unassigned(request):
      models.Account.objects.create(username=request.jwt_user_id,
                                    name=request.jwt_user_display)
-     messages.success(self.request, "Für dich wurde ein neues Konto eingerichtet.")
+     messages.success(request, "Für dich wurde ein neues Konto eingerichtet.")
      return redirect("strichliste:start")
 
 
