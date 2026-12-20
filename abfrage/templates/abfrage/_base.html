@@ -10,7 +10,7 @@
   {% block style %}{% endblock %}
   <title>{% block title_head %}{% endblock %}</title>
  </head>
- <body>
+ <body {% block body_attributes %}{% endblock %}>
   <main role="main" class="mt-2 container">
    <div class="clearfix">
    <div class="float-end mt-2">{% block buttons %}{% endblock %}</div>
