@@ -118,14 +118,15 @@ def handle_bank_deposit_message(body: str) -> tuple[ImapFolderEnum, str]:
 
 
 def find_account(name: str) -> Account | None:
-    users = [(SequenceMatcher(None, name, account.name).ratio(), account)
+    # do not use Account object, which does not support <
+    users = [(SequenceMatcher(None, name, account.name).ratio(), account.pk)
              for account in Account.objects.filter(disabled=False)]
     users.sort(reverse=True)
 
     if users[0][0] > 0.8 or \
        (users[0][0] > 0.5 and users[0][0] * 0.8 > users[1][0]):
-        _, account = users[0]
-        return account
+        _, account_id = users[0]
+        return Account.objects.get(pk=account_id)
 
     return None
 
