@@ -47,8 +47,8 @@ def transfer(source: Account, target: Account, amount: int, comment: str, booked
             raise PermissionDenied
         _check(source, -amount)
         common = {"kind": Transaction.KIND_TRANSFER, "created_at": timezone.now(), **booked_by}
-        outgoing = Transaction.objects.create(account=source, amount=-amount, label=f"Überweisung an {target.name}{suffix}", **common)
-        incoming = Transaction.objects.create(account=target, amount=amount, label=f"Überweisung von {source.name}{suffix}", pair=outgoing, **common)
+        outgoing = Transaction.objects.create(account=source, amount=-amount, label=f"Überweisung an {target}{suffix}", **common)
+        incoming = Transaction.objects.create(account=target, amount=amount, label=f"Überweisung von {source}{suffix}", pair=outgoing, **common)
         outgoing.pair = incoming
         outgoing.save(update_fields=["pair"])
         _apply(source.pk, -amount, common["created_at"])

@@ -159,7 +159,7 @@ class TransferView(AccountMixin, FormView):
             form.add_error(None, error)
             return self.form_invalid(form)
         messages.success(self.request, f"{booking.format_cents(form.cleaned_data['amount'])} an "
-                                       f"{form.cleaned_data['target'].name} überwiesen.")
+                                       f"{form.cleaned_data['target']} überwiesen.")
         return super().form_valid(form)
 
 
@@ -271,7 +271,7 @@ class TabletCreateExternView(TabletMixin, FormView):
 
     def form_valid(self, form):
         account = form.save()
-        messages.success(self.request, f"{account.name} wurde als externe Person angelegt.")
+        messages.success(self.request, f"{account} wurde als externe Person angelegt.")
         return redirect("strichliste:tablet_account", self.kwargs["pin"], account.pk)
 
 

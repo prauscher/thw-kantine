@@ -2,7 +2,7 @@
 {% load django_bootstrap5 %}
 {% load strichliste %}
 
-{% block title %}{% if pin %}{{ account.name }}{% else %}Meine Strichliste{% endif %}{% endblock %}
+{% block title %}{% if pin %}{{ account }}{% else %}Meine Strichliste{% endif %}{% endblock %}
 
 {% block buttons %}
 {% if pin %}<a class="btn btn-outline-secondary" href="{% url 'strichliste:tablet_accounts' pin %}"><i class="bi bi-arrow-left"></i> Zur Übersicht</a>{% endif %}
@@ -25,7 +25,7 @@
   noch nicht mit Nextcloud verknüpft
  {% endif %}
 
- {% if account.contact %}betreut von {{ account.contact.name }}{% endif %}
+ {% if account.contact %}betreut von {{ account.contact }}{% endif %}
  {% if account.note %}· {{ account.note }}{% endif %}
 </p>
 
