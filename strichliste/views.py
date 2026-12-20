@@ -220,8 +220,9 @@ class AssignUserView(FormView):
     def form_valid(self, form):
         account = form.cleaned_data["account"]
         account.username = self.request.jwt_user_id
+        account.legacy_name = account.name
         account.name = self.request.jwt_user_display
-        account.save(update_fields=["username", "name"])
+        account.save(update_fields=["username", "legacy_name", "name"])
         messages.success(self.request, "Das Konto ist jetzt mit deinem Nextcloud-Zugang verknüpft.")
         return super().form_valid(form)
 

@@ -33,6 +33,7 @@ class Account(models.Model):
     note = models.CharField(max_length=200, blank=True, verbose_name="Notiz")
     balance = models.IntegerField(default=0, verbose_name="Saldo (Cent)")
     legacy_id = models.IntegerField(null=True, blank=True, unique=True, verbose_name="ID im alten System")
+    legacy_name = models.CharField(max_length=100, blank=True, verbose_name="Name vor Zuweisung")
     disabled = models.BooleanField(default=False, verbose_name="Deaktiviert")
     created_at = models.DateTimeField(auto_now_add=True)
     last_booking_at = models.DateTimeField(null=True, blank=True)

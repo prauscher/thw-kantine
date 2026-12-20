@@ -8,7 +8,7 @@ class AccountAdmin(admin.ModelAdmin):
     list_filter = ("disabled",)
     search_fields = ("name", "username")
     # Saldo nur über Buchungen ändern, sonst stimmt er nicht mehr mit den Transaktionen überein
-    readonly_fields = ("balance", "last_booking_at", "legacy_id")
+    readonly_fields = ("balance", "last_booking_at", "legacy_id", "legacy_name")
 
 
 @admin.register(models.Transaction)
