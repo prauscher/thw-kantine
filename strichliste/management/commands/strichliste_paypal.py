@@ -90,7 +90,7 @@ def handle_deposit_message(body: str) -> tuple[ImapFolderEnum, str]:
     deposit_str = f'Einzahlung {tx_id} von {name} über {amount/100:.2f} € ({comment or "Ohne Mitteilung"})'
 
     if not (account := find_account(name)):
-        return ImapFolderEnum.SEEN, f'Konnte {deposit_str} nicht erkennen. Bitte manuell aus "SEEN" bearbeiten.')
+        return ImapFolderEnum.SEEN, f'Konnte {deposit_str} nicht erkennen. Bitte manuell aus "SEEN" bearbeiten.'
 
     transaction_data = {
         "account": account,
