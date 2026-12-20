@@ -131,10 +131,10 @@ def find_account(name: str) -> Account | None:
 
 
 def get_msg_body(msg_part) -> str:
-    if msg.is_multipart():
-        return "".join(get_body(part) for part in msg.get_payload())
+    if msg_part.is_multipart():
+        return "".join(get_body(part) for part in msg_part.get_payload())
 
-    return msg.get_payload(decode=True).decode(msg.get_content_charset())
+    return msg_part.get_payload(decode=True).decode(msg_part.get_content_charset())
 
 
 def _decode_header(header):
