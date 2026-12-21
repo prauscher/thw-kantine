@@ -261,6 +261,13 @@ class TabletAccountListView(TabletMixin, ListView):
     template_name = "strichliste/account_list.html"
     queryset = models.Account.objects.filter(disabled=False)
 
+    def get_index(self, account):
+        start = str(account).upper()[0]
+        for index in "A B C D E F G H IJ K L M N O PQ R S T UV W XYZ".split(" "):
+            if start in index:
+                return "/".join(index)
+        return "#$"
+
     def get_context_data(self, **kwargs):
         accounts = {"active": {}, "stale": {}}
 
@@ -268,7 +275,7 @@ class TabletAccountListView(TabletMixin, ListView):
             account.debt = account.balance <= app_settings.WARN_BELOW
 
             cat = "stale" if account.is_stale() else "active"
-            index = str(account).upper()[0]
+            index = self.get_index(account)
 
             if index not in accounts[cat]:
                 accounts[cat][index] = []
