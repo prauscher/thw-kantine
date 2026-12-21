@@ -6,6 +6,7 @@ PIN, bucht auf ein beliebiges Konto). Ausgabe, Überweisung und Storno gibt es
 für beide, die Mixins legen fest, um welches Konto es geht.
 """
 import secrets
+import string
 
 import segno
 from django.contrib import messages
@@ -260,13 +261,15 @@ class OwnRevertView(OwnAccountMixin, RevertView):
 class TabletAccountListView(TabletMixin, ListView):
     template_name = "strichliste/account_list.html"
     queryset = models.Account.objects.filter(disabled=False)
+    indexes = "ABC DEF GHI JKL MNO PQRS TUV WXYZ".split(" ")
+    default_index = "#$"
 
     def get_index(self, account):
         start = str(account).upper()[0]
-        for index in "A B C D E F G H IJ K L M N O PQ R S T UV W XYZ".split(" "):
+        for index in self.indexes:
             if start in index:
-                return "/".join(index)
-        return "#$"
+                return index
+        return self.default_index
 
     def get_context_data(self, **kwargs):
         accounts = {"active": {}, "stale": {}}
@@ -283,8 +286,7 @@ class TabletAccountListView(TabletMixin, ListView):
             accounts[cat][index].append(account)
 
         return super().get_context_data(
-            active=accounts["active"],
-            stale=accounts["stale"],
+            groups=accounts,
             app_settings=app_settings,
             **kwargs,
         )
