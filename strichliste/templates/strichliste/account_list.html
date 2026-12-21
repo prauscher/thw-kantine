@@ -22,10 +22,10 @@
 
 <div class="tab-content">
  <div class="tab-pane active" id="active-pane" role="tabpanel" aria-labelledby="active-tab">
-  {% include "strichliste/_account_tiles.html" with accounts=active %}
+  {% include "strichliste/_account_tiles.html" with accounts=active idprefix="active" %}
  </div>
  <div class="tab-pane" id="inactive-pane" role="tabpanel" aria-labelledby="inactive-tab">
-  {% include "strichliste/_account_tiles.html" with accounts=stale %}
+  {% include "strichliste/_account_tiles.html" with accounts=stale idprefix="stale" %}
  </div>
 </div>
 {% endblock %}

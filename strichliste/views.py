@@ -260,12 +260,22 @@ class TabletAccountListView(TabletMixin, ListView):
     queryset = models.Account.objects.filter(disabled=False)
 
     def get_context_data(self, **kwargs):
-        accounts = list(self.object_list)
-        for account in accounts:
+        accounts = {"active": {}, "stale": {}}
+
+        for account in self.object_list:
             account.debt = account.balance <= app_settings.WARN_BELOW
+
+            cat = "stale" if account.is_stale() else "active"
+            index = str(account).upper()[0]
+
+            if index not in accounts[cat]:
+                accounts[cat][index] = []
+
+            accounts[cat][index].append(account)
+
         return super().get_context_data(
-            active=[account for account in accounts if not account.is_stale()],
-            stale=[account for account in accounts if account.is_stale()],
+            active=accounts["active"],
+            stale=accounts["stale"],
             app_settings=app_settings,
             **kwargs,
         )
