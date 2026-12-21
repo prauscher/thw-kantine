@@ -232,12 +232,14 @@ class AssignUserView(FormView):
 @require_POST
 def create_user_unassigned(request):
      with transaction.atomic():
-        if not is_unassigned(request):
-            return redirect("strichliste:start")
-        models.Account.objects.create(username=request.jwt_user_id,
-                                      name=request.jwt_user_display)
+        if is_unassigned(request):
+            models.Account.objects.create(
+                username=request.jwt_user_id,
+                name=request.jwt_user_display),
+                last_booking_at=timezone.now(),  # make sure new account is not stale
+            )
+            messages.success(request, "Für dich wurde ein neues Konto eingerichtet.")
 
-     messages.success(request, "Für dich wurde ein neues Konto eingerichtet.")
      return redirect("strichliste:start")
 
 
@@ -287,6 +289,8 @@ class TabletCreateExternView(TabletMixin, FormView):
 
     def form_valid(self, form):
         account = form.save()
+        account.last_booking_at = timezone.now()  # make sure new account is not stale
+        account.save(update_fields=["last_booking_at"])
         messages.success(self.request, f"{account} wurde als externe Person angelegt.")
         return redirect("strichliste:tablet_account", self.kwargs["pin"], account.pk)
 

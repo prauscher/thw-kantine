@@ -46,7 +46,7 @@ class Account(models.Model):
 
     def is_stale(self) -> bool:
         if self.last_booking_at is None:
-            return False
+            return True
         return self.last_booking_at < timezone.now() - timezone.timedelta(days=app_settings.STALE_DAYS)
 
 
