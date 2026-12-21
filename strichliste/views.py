@@ -235,7 +235,7 @@ def create_user_unassigned(request):
         if is_unassigned(request):
             models.Account.objects.create(
                 username=request.jwt_user_id,
-                name=request.jwt_user_display),
+                name=request.jwt_user_display,
                 last_booking_at=timezone.now(),  # make sure new account is not stale
             )
             messages.success(request, "Für dich wurde ein neues Konto eingerichtet.")
