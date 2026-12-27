@@ -72,13 +72,14 @@ class MultipleChoiceFragenWidget(forms.Widget):
             yield from self._read_frage(data, f"{prefix}_{i}")
 
     def _read_frage(self, data, prefix):
-        pk = data.get(f"{prefix}_pk")
         text = data.get(f"{prefix}_text", "")
-        optional = f"{prefix}_optional" in data
-        sort = int(data.get(f"{prefix}_sort", "0"))
 
         if not text.strip():
             return
+
+        pk = data.get(f"{prefix}_pk")
+        optional = f"{prefix}_optional" in data
+        sort = int(data.get(f"{prefix}_sort", "0"))
 
         yield (sort,
                int(pk) if pk else None,
