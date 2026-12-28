@@ -262,7 +262,7 @@ class TabletAccountListView(TabletMixin, ListView):
     template_name = "strichliste/account_list.html"
     queryset = models.Account.objects.filter(disabled=False)
     indexes = "ABC DEF GHI JKL MNO PQRS TUV WXYZ".split(" ")
-    default_index = "#$"
+    default_index = "etc"
 
     def get_index(self, account):
         start = str(account).upper()[0]
