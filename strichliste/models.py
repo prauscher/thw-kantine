@@ -36,7 +36,7 @@ class Account(models.Model):
     legacy_name = models.CharField(max_length=100, blank=True, verbose_name="Name vor Zuweisung")
     disabled = models.BooleanField(default=False, verbose_name="Deaktiviert")
     created_at = models.DateTimeField(auto_now_add=True)
-    last_booking_at = models.DateTimeField(null=True, blank=True)
+    last_booking_at = models.DateTimeField()
 
     class Meta:
         ordering = ["name"]
