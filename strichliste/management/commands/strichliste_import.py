@@ -42,12 +42,16 @@ class Command(BaseCommand):
             now = timezone.now()
             for user in users:
                 balance = int(user["balance"])
+                last_booking_at = self._parse_date(user.get("updated"))
+                if last_booking_at is None:
+                    continue
+
                 account = Account.objects.create(
                     name=user["name"].strip(),
                     legacy_id=user["id"],
                     disabled=bool(user.get("isDisabled")),
                     balance=balance,
-                    last_booking_at=self._parse_date(user.get("updated")),
+                    last_booking_at=last_booking_at,
                 )
                 if balance:
                     Transaction.objects.create(
