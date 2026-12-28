@@ -128,17 +128,24 @@
 {% if pin %}
 <script>
 (() => {
-  const total = {{ app_settings.TABLET_IDLE_SECONDS }};
-  let left = total;
+  const total = {{ app_settings.TABLET_IDLE_SECONDS }} * 1000;
+  let timeout = Date.now() + total;
   const text = document.getElementById("idle-text");
   const bar = document.getElementById("idle-bar");
-  for (const name of ["pointerdown", "keydown", "scroll"]) document.addEventListener(name, () => { left = total; }, { passive: true });
-  setInterval(() => {
-    left -= 1;
-    if (left <= 0) { window.location.href = "{% url 'strichliste:tablet_accounts' pin %}"; return; }
-    text.textContent = `Zurück zur Übersicht in ${left} s`;
+
+  for (const name of ["pointerdown", "keydown", "scroll"]) document.addEventListener(name, () => { timeout = Date.now() + total; }, { passive: true });
+
+  let interval = setInterval(() => {
+    if (timeout < Date.now()) {
+      window.location.href = "{% url 'strichliste:tablet_accounts' pin %}";
+      clearInterval(interval);
+      return;
+    }
+
+    left = timeout - Date.now();
+    text.textContent = `Zurück zur Übersicht in ${Math.round(left / 1000)} s`;
     bar.style.width = `${left / total * 100}%`;
-  }, 1000);
+  }, 50);
 })();
 </script>
 {% endif %}
