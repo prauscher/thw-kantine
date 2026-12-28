@@ -79,4 +79,6 @@ def revert(tx: Transaction, reverted_by_name: str) -> None:
 
 
 def format_cents(cents: int, signed: bool = False) -> str:
-    return ("{:+d},{:02d} €" if signed else "{:d},{:02d} €").format(*divmod(cents, 100))
+    sign = "−" if cents < 0 else ("+" if signed and cents > 0 else "")
+    euros, rest = divmod(abs(cents), 100)
+    return f"{sign}{euros:,}".replace(",", ".") + f",{rest:02d} €"
