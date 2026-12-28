@@ -1,13 +1,13 @@
-ARG PYPI_PIP_VERSION=26.3
-ARG POSTGRESQL_VERSION=18.7-r0
+ARG PYPI_PIP_VERSION=26.3.1
+ARG POSTGRESQL_VERSION=19.0-r1
 
-FROM python:3.14-alpine3.24 AS base
+FROM python:3.15-alpine3.25 AS base
 
 ARG TZDATA_VERSION=2026f-r0
-ARG CURL_VERSION=8.23.0-r0
+ARG CURL_VERSION=8.24.0-r0
 ARG POSTGRESQL_VERSION
 
-RUN apk add --no-cache "tzdata=${TZDATA_VERSION}" "postgresql18-client=${POSTGRESQL_VERSION}" "curl=${CURL_VERSION}" \
+RUN apk add --no-cache "tzdata=${TZDATA_VERSION}" "postgresql19-client=${POSTGRESQL_VERSION}" "curl=${CURL_VERSION}" \
     && addgroup -g 1000 worker \
     && adduser -S -D -H -u 1000 -G worker worker
 
