@@ -14,5 +14,6 @@ fi
 
 echo "$(date) | Starting Housekeeping"
 ./manage.py clearsessions
+./manage.py strichliste_cleanup
 echo "$(date) | Finished Housekeeping"
 
