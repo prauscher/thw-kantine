@@ -4,10 +4,6 @@
 
 {% block title %}Strichliste{% endblock %}
 
-{% block buttons %}
-<a class="btn btn-outline-warning" href="{% url 'strichliste:tablet_create_extern' pin %}"><i class="bi bi-person-plus"></i> Externe Person anlegen</a>
-{% endblock %}
-
 {% block script %}
 <script type="text/javascript">
 
@@ -32,6 +28,8 @@ document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(function (tabE
 </p>
 
 <div class="sticky-top pt-2" style="background: var(--bs-body-bg);">
+ <a class="btn btn-outline-warning float-end ms-2" href="{% url 'strichliste:tablet_create_extern' pin %}"><i class="bi bi-person-plus"></i> Externe Person anlegen</a>
+
  <ul class="nav nav-tabs mb-2" role="tablist">
   <li class="nav-item" role="presentation"><button class="nav-link active" id="active-tab" data-bs-toggle="tab" data-bs-target="#active-pane" data-index-nav="#active-index" type="button" role="tab" aria-controls="active-pane" aria-selected="true">Aktiv</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link" id="stale-tab" data-bs-toggle="tab" data-bs-target="#stale-pane" data-index-nav="#stale-index" type="button" role="tab" aria-controls="stale-pane" aria-selected="false">Inaktiv</button></li>
